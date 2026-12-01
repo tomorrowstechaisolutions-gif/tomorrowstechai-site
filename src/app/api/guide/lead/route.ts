@@ -3,6 +3,8 @@ import { Resend } from "resend";
 import { intakeLead } from "@/lib/campaign/intake";
 import { guideAlert } from "@/lib/guide/alert";
 import { guideStep, pathSummary } from "@/lib/guide/script";
+import { askToConfirm, BAD_DOMAIN_MESSAGE } from "@/lib/lead-email/confirm";
+import { domainTakesMail } from "@/lib/lead-email/domain";
 import { notifyOwner } from "@/lib/notifications/owner";
 import { clientIp, rateLimitDurable } from "@/lib/rate-limit";
 import { isBotSubmission } from "@/lib/spam-trap";
@@ -40,6 +42,8 @@ export async function POST(request: Request) {
     const phone = text(body.phone, 40);
     if (!name || !EMAIL_RE.test(email)) return NextResponse.json({ error: "Enter your name and a valid email address." }, { status: 400 });
 
+    if (!(await domainTakesMail(email))) return NextResponse.json({ error: BAD_DOMAIN_MESSAGE }, { status: 400 });
+
     const outcome = guideStep(text(body.outcome, 60));
     const path = Array.isArray(body.path)
       ? body.path.slice(0, 6).map((p) => ({ id: text((p as { id?: unknown })?.id, 60), choice: Number((p as { choice?: unknown })?.choice) })).filter((p) => p.id && Number.isInteger(p.choice))
@@ -62,6 +66,9 @@ export async function POST(request: Request) {
       user_agent: request.headers.get("user-agent")?.slice(0, 300) ?? null,
       schedule_followups: false,
     });
+
+    // Only on the first call of a first visit: after that the lead is a duplicate.
+    if (intake.leadId && !intake.duplicate) await askToConfirm(intake.leadId, email);
 
     if (intake.leadId && summary && supabaseConfigured()) {
       const { error } = await supabaseAdmin().from("lead_events").insert({
