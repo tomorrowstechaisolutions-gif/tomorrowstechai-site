@@ -108,10 +108,9 @@ export default function OperationsAuditPage() {
               <div className="font-mono text-xs tracking-widest text-[color:var(--color-cyan)] uppercase mb-3">
                 ● Get the PDF
               </div>
-              <h2 className="text-xl font-medium mb-2">Free. Instant.</h2>
+              <h2 className="text-xl font-medium mb-2">Free. Straight to your inbox.</h2>
               <p className="text-sm text-[color:var(--color-text-secondary)] leading-relaxed mb-6">
-                Drop your email. We&apos;ll send the PDF and a copy goes
-                straight to your inbox.
+                Drop your email. We&apos;ll send you a link to the PDF.
               </p>
               <LeadMagnetForm />
             </div>

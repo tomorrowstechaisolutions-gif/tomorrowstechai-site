@@ -51,7 +51,7 @@ export function LibraryCard({ volume }: { volume: Volume }) {
             <LeadMagnetForm
               magnet={volume.magnet}
               buttonLabel="Email me the PDF →"
-              successMessage={`${volume.title} is on its way to your inbox. You can also download it right here.`}
+              successMessage={`${volume.title} is on its way to your inbox. Open the email and click the link to get it.`}
             />
           ) : (
             <button type="button" onClick={() => setOpen(true)} className="btn-secondary text-sm">

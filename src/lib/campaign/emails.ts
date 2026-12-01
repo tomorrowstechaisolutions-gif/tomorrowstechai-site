@@ -24,14 +24,14 @@ function resend(): Resend | null {
   return new Resend(key);
 }
 
-function fromEmail() {
+export function fromEmail() {
   return (
     process.env.CONTACT_FROM_EMAIL ||
     "Tomorrow's Tech AI <hello@tomorrowstechai.com>"
   );
 }
 
-function adminEmail() {
+export function adminEmail() {
   return process.env.CONTACT_TO_EMAIL || "john@tomorrowstechai.com";
 }
 
