@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const intake = vi.hoisted(() => vi.fn());
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/campaign/intake", () => ({ intakeLead: intake }));
+vi.mock("@/lib/lead-email/domain", () => ({ domainTakesMail: async () => true }));
 vi.mock("@/lib/notifications/owner", () => ({ notifyOwner: async () => {} }));
 vi.mock("@/lib/system-emails/store", () => ({ emailCopy: async () => ({}) }));
 vi.mock("@/lib/rate-limit", () => ({ clientIp: () => "ip", rateLimitDurable: async () => ({ ok: true }) }));

@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { retryFutureJwt } from "./retry-fetch";
 
 /**
  * Service-role client. Bypasses RLS — server only, never imported into a
@@ -22,6 +23,8 @@ export function supabaseAdmin(): SupabaseClient {
 
   cached = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    // Looked up per call, so Next's own patched fetch is the one used.
+    global: { fetch: retryFutureJwt((input, init) => fetch(input, init)) },
   });
   return cached;
 }

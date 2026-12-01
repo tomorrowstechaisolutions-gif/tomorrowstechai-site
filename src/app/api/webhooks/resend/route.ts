@@ -135,8 +135,8 @@ export async function POST(request: Request) {
     .maybeSingle();
 
   if (!recipient) {
-    // The one transactional email acted on: a free guide sent to a dead
-    // address. It touches the lead and suppression list, never the metrics.
+    // The only transactional emails acted on: a free guide or confirm link
+    // sent to a dead address. It touches the lead and suppression list, never the metrics.
     if (eventType === "bounced" && normalizeBounce(payload.data?.bounce) === "hard") {
       try {
         const to = payload.data?.to;
