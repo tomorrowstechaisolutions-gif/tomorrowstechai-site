@@ -1,22 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { notifyOwner } from "@/lib/notifications/owner";
 import { emailCopy } from "@/lib/system-emails/store";
-import {
-  MAGNETS, SITE, buildMagnetDownloadEmail, buildOwnerMagnetEmail,
-} from "@/lib/forms/email-content";
+import { MAGNETS, SITE, buildMagnetDownloadEmail } from "@/lib/forms/email-content";
 import { isBotSubmission } from "@/lib/spam-trap";
 import { clientIp, rateLimitDurable } from "@/lib/rate-limit";
 import { intakeLead } from "@/lib/campaign/intake";
+import { UNCONFIRMED_TAG } from "@/lib/lead-magnet/confirm";
+import { magnetToken } from "@/lib/lead-magnet/token";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
 /**
- * Records a download as a CRM lead: source "lead_magnet", tagged with the
+ * Records a request as a CRM lead: source "lead_magnet", tagged with the
  * guide, and attributed to the page and UTM tags it came from (so a LinkedIn
  * post linking to /free/<guide>?utm_source=linkedin shows up as such).
- * Best effort: a CRM hiccup never costs the visitor their download.
+ * A new lead is saved unconfirmed and without consent, so nothing mails it
+ * until they click the link in the guide email (./confirm/route.ts).
+ * Best effort: a CRM hiccup never costs the visitor their guide.
  */
 async function recordDownloadLead(opts: {
   email: string;
@@ -25,7 +26,7 @@ async function recordDownloadLead(opts: {
   magnetTitle: string;
   ip: string;
   req: NextRequest;
-}) {
+}): Promise<string | null> {
   try {
     let landing: URL | null = null;
     try {
@@ -49,33 +50,33 @@ async function recordDownloadLead(opts: {
       utm_campaign: utm("utm_campaign"),
       utm_content: utm("utm_content"),
       utm_term: utm("utm_term"),
-      email_consent: true,
+      email_consent: false,
       sms_consent: false,
       consent_text: "Requested a free guide by email and joined the Tomorrow’s Tech AI email list.",
       ip_address: opts.ip,
       user_agent: opts.req.headers.get("user-agent"),
       schedule_followups: false,
     });
-    if (!result.stored || !result.leadId || !supabaseConfigured()) return;
+    if (!result.stored || !result.leadId || !supabaseConfigured()) return null;
 
     const db = supabaseAdmin();
-    const tags = ["lead_magnet", `magnet:${opts.magnetId}`];
+    const tags = ["lead_magnet", `magnet:${opts.magnetId}`, ...(result.duplicate ? [] : [UNCONFIRMED_TAG])];
     const { data: current } = await db.from("leads").select("tags").eq("id", result.leadId).maybeSingle();
     const existing = ((current as { tags?: string[] | null } | null)?.tags ?? []) as string[];
     await db.from("leads").update({ tags: Array.from(new Set([...existing, ...tags])) }).eq("id", result.leadId);
     await db.from("lead_events").insert({
       lead_id: result.leadId,
       type: "form_submit",
-      body: `Downloaded the free guide: ${opts.magnetTitle}.`,
+      body: `Asked for the free guide: ${opts.magnetTitle}. The download happens when they click the link in the email.`,
       actor: "system",
       meta: { magnet: opts.magnetId, landing_page: landing?.pathname ?? null, utm_source: utm("utm_source"), duplicate: result.duplicate },
     });
+    return result.leadId;
   } catch (err) {
     console.error("Lead magnet CRM record failed:", err);
+    return null;
   }
 }
-
-const DEFAULT_AUDIENCE_ID = "47085ffe-414f-4530-a900-9d4ff86ad98d";
 
 // Whitelist of lead magnets and their emails: src/lib/forms/email-content.ts.
 
@@ -119,23 +120,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Looks exactly like a real success (the PDF link is public anyway), but
-    // nothing is emailed and nobody joins the list. A real person caught by
-    // mistake still gets their download.
+    // Looks exactly like a real success, but nothing is emailed or stored.
     if (isBotSubmission(body as Record<string, unknown>, "lead-magnet", 1500)) {
-      return NextResponse.json(
-        { ok: true, downloadUrl: `${SITE}${magnet.pdfPath}`, emailSent: true, title: magnet.title },
-        { status: 200 }
-      );
+      return NextResponse.json({ ok: true, title: magnet.title }, { status: 200 });
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const audienceId = process.env.RESEND_AUDIENCE_ID || DEFAULT_AUDIENCE_ID;
     const fromEmail =
       process.env.CONTACT_FROM_EMAIL ||
       "Tomorrow’s Tech AI <hello@tomorrowstechai.com>";
-    const toEmail =
-      process.env.CONTACT_TO_EMAIL || "tomorrowstechaisolutions@gmail.com";
 
     if (!apiKey) {
       return NextResponse.json(
@@ -144,80 +137,36 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const resend = new Resend(apiKey);
+    // 1. Save them in the CRM, unconfirmed.
+    const leadId = await recordDownloadLead({ email, firstName, magnetId: magnet.id, magnetTitle: magnet.title, ip, req });
 
-    // 1. Add to Resend audience
-    let audienceResult: "added" | "duplicate" | "error" = "error";
-    try {
-      const result = await resend.contacts.create({
-        audienceId,
-        email,
-        firstName: firstName || undefined,
-        unsubscribed: false,
-      });
-      if (result.error) {
-        const message = result.error.message?.toLowerCase() ?? "";
-        audienceResult =
-          message.includes("already") ||
-          message.includes("exists") ||
-          message.includes("duplicate")
-            ? "duplicate"
-            : "error";
-      } else {
-        audienceResult = "added";
-      }
-    } catch (err) {
-      console.error("Resend contacts.create exception:", err);
-    }
-
-    // 2. Email the user the PDF link
-    let userEmailOk = false;
-    try {
-      const userMail = buildMagnetDownloadEmail(magnet, firstName, await emailCopy("forms.magnet_download"));
-      const userResp = await resend.emails.send({
-        from: fromEmail,
-        to: email,
-        subject: userMail.subject,
-        text: userMail.text,
-      });
-      userEmailOk = !userResp.error;
-      if (userResp.error) {
-        console.error("User email send error:", userResp.error);
-      }
-    } catch (err) {
-      console.error("User email exception:", err);
-    }
-
-    // 3. Save them in the CRM as a lead, tagged with the guide.
-    await recordDownloadLead({ email, firstName, magnetId: magnet.id, magnetTitle: magnet.title, ip, req });
-
-    // 4. Notify John of the new lead
-    if (audienceResult === "added") {
-      try {
-        await notifyOwner("lead.magnet_download", `${magnet.title}: ${email}`, async () => {
-          const mail = buildOwnerMagnetEmail({ magnet, email, firstName, ip, audienceId }, await emailCopy("forms.owner_magnet"));
-          const res = await resend.emails.send({
-            from: fromEmail,
-            to: toEmail,
-            subject: mail.subject,
-            text: mail.text,
-          });
-          return !res.error;
-        });
-      } catch (err) {
-        console.error("Notification email failed:", err);
-      }
-    }
-
-    return NextResponse.json(
-      {
-        ok: true,
-        downloadUrl: `${SITE}${magnet.pdfPath}`,
-        emailSent: userEmailOk,
-        title: magnet.title,
-      },
-      { status: 200 }
+    // 2. Email the link. Clicking it confirms the address, joins the list and
+    // tells John. Without a saved lead there is nothing to confirm, so the
+    // email carries the PDF itself and nobody joins the list.
+    const token = leadId ? magnetToken(leadId, magnet.id) : null;
+    const mail = buildMagnetDownloadEmail(
+      magnet,
+      firstName,
+      await emailCopy("forms.magnet_download"),
+      token ? `${SITE}/api/lead-magnet/confirm?t=${token}` : undefined
     );
+    const sent = await new Resend(apiKey).emails.send({
+      from: fromEmail,
+      to: email,
+      subject: mail.subject,
+      text: mail.text,
+      // How the Resend webhook finds the lead if this bounces.
+      ...(leadId ? { tags: [{ name: "kind", value: "lead_magnet" }, { name: "lead_id", value: leadId }] } : {}),
+    });
+    if (sent.error) {
+      console.error("Lead magnet email send error:", sent.error);
+      return NextResponse.json(
+        { error: "We couldn't send the email. Check the address and try again." },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({ ok: true, title: magnet.title }, { status: 200 });
   } catch (err) {
     console.error("Lead magnet API error:", err);
     return NextResponse.json(

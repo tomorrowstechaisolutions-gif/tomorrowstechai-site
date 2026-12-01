@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { flagBouncedLead } from "@/lib/lead-magnet/bounce";
 import { supabaseAdmin, supabaseConfigured } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
@@ -39,6 +40,7 @@ type ResendEvent = {
     click?: { link?: string; timestamp?: string };
     bounce?: { type?: string; subType?: string; message?: string };
     reason?: string;
+    tags?: Record<string, string> | { name: string; value: string }[];
   };
 };
 
@@ -133,6 +135,19 @@ export async function POST(request: Request) {
     .maybeSingle();
 
   if (!recipient) {
+    // The one transactional email acted on: a free guide sent to a dead
+    // address. It touches the lead and suppression list, never the metrics.
+    if (eventType === "bounced" && normalizeBounce(payload.data?.bounce) === "hard") {
+      try {
+        const to = payload.data?.to;
+        if (await flagBouncedLead(db, payload.data?.tags, Array.isArray(to) ? to[0] : to)) {
+          return NextResponse.json({ ok: true, type: "lead_bounced" });
+        }
+      } catch (err) {
+        console.error("[webhook:resend] bounce not saved:", err instanceof Error ? err.message : err);
+        return NextResponse.json({ error: "Could not record the bounce." }, { status: 500 });
+      }
+    }
     return NextResponse.json({ ok: true, ignored: "not a marketing send" });
   }
 

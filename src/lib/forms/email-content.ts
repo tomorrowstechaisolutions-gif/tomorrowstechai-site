@@ -221,13 +221,15 @@ function audienceUrl(audienceId: string): string {
 export function buildMagnetDownloadEmail(
   magnet: Magnet,
   firstName: string,
-  copy?: Partial<EmailCopy> | null
+  copy?: Partial<EmailCopy> | null,
+  /** The confirm link. Without one, the PDF itself. */
+  downloadUrl = `${SITE}${magnet.pdfPath}`
 ): BuiltEmail {
   const c = resolveCopy(FORM_SLOTS.magnet, copy);
   const p = magnet.slotPrefix;
   const base = {
     first_name: firstName,
-    download_url: `${SITE}${magnet.pdfPath}`,
+    download_url: downloadUrl,
     contact_url: `${SITE}/contact`,
     magnet_title: magnet.title,
   };
@@ -242,7 +244,7 @@ export function buildMagnetDownloadEmail(
 // ═══════════════════════════════════════════════════════════════════════
 
 export function buildOwnerMagnetEmail(
-  opts: { magnet: Magnet; email: string; firstName: string; ip: string; audienceId: string },
+  opts: { magnet: Magnet; email: string; firstName: string; ip?: string; audienceId: string },
   copy?: Partial<EmailCopy> | null
 ): BuiltEmail {
   const c = resolveCopy(FORM_SLOTS.ownerMagnet, copy);
@@ -251,8 +253,7 @@ export function buildOwnerMagnetEmail(
   const text = `${f(c.intro)}
 
 Email: ${opts.email}
-${opts.firstName ? `Name: ${opts.firstName}` : ""}
-From IP: ${opts.ip}
+${opts.firstName ? `Name: ${opts.firstName}` : ""}${opts.ip ? `\nFrom IP: ${opts.ip}` : ""}
 
 ${f(c.audience_line)}
 ${audienceUrl(opts.audienceId)}`;

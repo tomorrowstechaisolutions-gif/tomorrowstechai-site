@@ -25,8 +25,6 @@ export function LeadMagnetForm({
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [status, setStatus] = useState<Status>("idle");
-  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-  const [emailSent, setEmailSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const trapRef = useRef<HTMLInputElement>(null);
   // Set on mount, not during render: the clock is not a pure value.
@@ -61,8 +59,6 @@ export function LeadMagnetForm({
         setStatus("error");
         return;
       }
-      setDownloadUrl(data.downloadUrl);
-      setEmailSent(Boolean(data.emailSent));
       setStatus("success");
     } catch {
       setError("Couldn't reach the server. Please try again.");
@@ -70,32 +66,25 @@ export function LeadMagnetForm({
     }
   }
 
-  if (status === "success" && downloadUrl) {
-    const successBody =
-      successMessage ??
-      (emailSent
-        ? "We also emailed you a copy so you have it for later. Check your inbox in a minute."
-        : "Click below to download. We had trouble emailing you a copy — your download link is right here.");
+  if (status === "success") {
     return (
-      <div className="card card-accent p-6">
+      <div className="card card-accent p-6" role="status">
         <div className="font-mono text-xs tracking-widest text-[color:var(--color-cyan)] uppercase mb-3">
-          ●  Ready to download
+          ●  Check your inbox
         </div>
         <h3 className="text-xl font-medium mb-3">
-          Your download is ready.
+          One click left.
         </h3>
-        <p className="text-sm text-[color:var(--color-text-secondary)] leading-relaxed mb-5">
-          {successBody}
+        <p className="text-sm text-[color:var(--color-text-secondary)] leading-relaxed mb-4">
+          {successMessage ?? "Your download is on its way to your inbox. Open the email and click the link to get it."}
         </p>
-        <a
-          href={downloadUrl}
-          download
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary text-sm"
-        >
-          Download the PDF →
-        </a>
+        <p className="text-sm text-[color:var(--color-text-secondary)] leading-relaxed mb-5">
+          Sent to <span className="text-[color:var(--color-text)] break-all">{email.trim()}</span>. Nothing after a
+          couple of minutes? Check your spam folder.
+        </p>
+        <button type="button" onClick={() => setStatus("idle")} className="btn-secondary text-sm">
+          Wrong address? Fix it
+        </button>
       </div>
     );
   }
@@ -149,8 +138,8 @@ export function LeadMagnetForm({
         <div className="text-sm text-red-400 font-mono">{error}</div>
       )}
       <p className="text-xs text-[color:var(--color-text-muted)] leading-relaxed">
-        We&apos;ll email you the PDF and add you to our field-notes list. No
-        spam. Unsubscribe any time.
+        We&apos;ll email you a link to the PDF. Clicking it also adds you to our
+        field-notes list. No spam. Unsubscribe any time.
       </p>
     </form>
   );

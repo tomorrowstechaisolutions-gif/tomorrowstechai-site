@@ -118,14 +118,14 @@ export default function AIFieldGuidePage() {
               <div className="font-mono text-xs tracking-widest text-[color:var(--color-cyan)] uppercase mb-3">
                 ● Drop your email
               </div>
-              <h2 className="text-xl font-medium mb-2">Free. Instant. No spam.</h2>
+              <h2 className="text-xl font-medium mb-2">Free. Straight to your inbox.</h2>
               <p className="text-sm text-[color:var(--color-text-secondary)] leading-relaxed mb-5">
-                We&apos;ll email it to you and send a copy straight to your inbox.
+                We&apos;ll email you a link. One click and it&apos;s yours.
               </p>
               <LeadMagnetForm
                 magnet="ai-field-guide"
                 buttonLabel="Send me the field guide →"
-                successMessage="Your AI Field Guide is on its way. Check your inbox in a minute — and start with page 4 if you want the fastest win."
+                successMessage="Your AI Field Guide is on its way. Click the link in the email, and start with page 4 if you want the fastest win."
               />
             </div>
           </div>
@@ -208,13 +208,12 @@ export default function AIFieldGuidePage() {
               Build smarter. Scale faster.
             </h2>
             <p className="text-[color:var(--color-text-secondary)] leading-relaxed mb-6 max-w-lg">
-              Drop your email. We&apos;ll send the PDF — and a copy straight to
-              your inbox.
+              Drop your email. We&apos;ll email you a link to the PDF.
             </p>
             <LeadMagnetForm
               magnet="ai-field-guide"
               buttonLabel="Send me the field guide →"
-              successMessage="Your AI Field Guide is on its way. Check your inbox in a minute — and start with page 4 if you want the fastest win."
+              successMessage="Your AI Field Guide is on its way. Click the link in the email, and start with page 4 if you want the fastest win."
             />
           </div>
         </div>

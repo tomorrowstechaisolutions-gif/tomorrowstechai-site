@@ -46,7 +46,7 @@ export default async function FreeGuidePage({ params }: Params) {
   const volume = getVolume(slug);
   if (!volume?.magnet) notFound();
   const others = VOLUMES.filter((v) => v.magnet && v.slug !== volume.slug);
-  const success = `${volume.title} is on its way to your inbox. You can also download it right here.`;
+  const success = `${volume.title} is on its way to your inbox. Open the email and click the link to get it.`;
 
   return (
     <>
@@ -66,7 +66,7 @@ export default async function FreeGuidePage({ params }: Params) {
               <div className="card p-6 md:p-7 max-w-lg" id="get-it">
                 <div className="ac-kicker mb-2">Get your free copy</div>
                 <p className="text-sm text-[color:var(--color-text-secondary)] leading-relaxed mb-5">
-                  Put in your email and we&apos;ll send the PDF straight to your inbox. You can download it on the next screen too.
+                  Put in your email and we&apos;ll send a link to the PDF straight to your inbox. One click and it&apos;s yours.
                 </p>
                 <LeadMagnetForm magnet={volume.magnet} buttonLabel="Send me the free guide →" successMessage={success} />
               </div>
