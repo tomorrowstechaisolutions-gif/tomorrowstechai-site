@@ -52,6 +52,13 @@ export type IntakeInput = {
    * website package and would be wrong for an EDC or a pilot applicant.
    */
   schedule_followups?: boolean;
+  /** This form emails the person a confirmation and marks that step sent itself. */
+  sends_confirmation?: boolean;
+  /**
+   * Keep the lead but do not send the nudges, and say why. The rows are written
+   * as cancelled, so the lead page shows they were held rather than missing.
+   */
+  hold_followups?: string;
 };
 
 export type IntakeResult = {
@@ -233,7 +240,7 @@ export async function intakeLead(input: IntakeInput): Promise<IntakeResult> {
       },
     });
 
-    if (input.schedule_followups !== false) await scheduleFollowups(existing.id, true);
+    if (input.schedule_followups !== false) await scheduleFollowups(existing.id, true, input);
 
     return { stored: true, duplicate: true, leadId: existing.id, score, reasons };
   }
@@ -303,7 +310,7 @@ export async function intakeLead(input: IntakeInput): Promise<IntakeResult> {
     },
   });
 
-  if (input.schedule_followups !== false) await scheduleFollowups(inserted.id, false);
+  if (input.schedule_followups !== false) await scheduleFollowups(inserted.id, false, input);
 
   return { stored: true, duplicate: false, leadId: inserted.id, score, reasons };
 }
@@ -313,24 +320,44 @@ export async function intakeLead(input: IntakeInput): Promise<IntakeResult> {
  * drains `lead_followups`. Rows are created once per lead; a returning lead
  * does not restart the sequence.
  */
-async function scheduleFollowups(leadId: string, isDuplicate: boolean) {
+async function scheduleFollowups(
+  leadId: string,
+  isDuplicate: boolean,
+  input: Pick<IntakeInput, "sends_confirmation" | "hold_followups">
+) {
   if (isDuplicate) return;
 
   const db = supabaseAdmin();
   const now = Date.now();
   // The step names are historical; the actual delays come from Settings.
   const { followupFirstHours, followupSecondHours } = await businessDefaults();
+  const hold = input.hold_followups;
   const rows = [
-    { step: "confirmation", due_at: new Date(now).toISOString() },
+    ...(input.sends_confirmation ? [{ step: "confirmation", due_at: new Date(now).toISOString() }] : []),
     { step: "followup_24h", due_at: new Date(now + followupFirstHours * 3600 * 1000).toISOString() },
     { step: "followup_72h", due_at: new Date(now + followupSecondHours * 3600 * 1000).toISOString() },
-  ].map((r) => ({ ...r, lead_id: leadId, channel: "email", status: "pending" }));
+  ].map((r) => ({
+    ...r,
+    lead_id: leadId,
+    channel: "email",
+    status: hold ? "cancelled" : "pending",
+    ...(hold ? { error: `held: ${hold}` } : {}),
+  }));
 
   const { error } = await db.from("lead_followups").upsert(rows, {
     onConflict: "lead_id,step",
     ignoreDuplicates: true,
   });
   if (error) console.error("Follow-up scheduling failed:", error.message);
+
+  if (hold) {
+    await db.from("lead_events").insert({
+      lead_id: leadId,
+      type: "system",
+      body: `Automated follow-ups held: ${hold}. Email them yourself if that is wrong.`,
+      actor: "system",
+    });
+  }
 }
 
 /**

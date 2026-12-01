@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { intakeLead } from "@/lib/campaign/intake";
+import { looksLikeVendorPitch } from "@/lib/campaign/vendor-pitch";
 import { buildContactLeadFields } from "@/lib/blog/lead-attribution";
 import { notifyOwner } from "@/lib/notifications/owner";
 import { emailCopy } from "@/lib/system-emails/store";
@@ -101,7 +102,10 @@ export async function POST(request: Request) {
     const parts=name.trim().split(/\s+/); const firstName=parts.shift()||name; const lastName=parts.join(" ");
     // Source page, CTA position and campaign UTMs (validated in the builder).
     const { lead: attributed, eventMeta } = buildContactLeadFields(offer, attribution);
-    const intake=await intakeLead({first_name:firstName,last_name:lastName,email,business_name:company||null,business_type:offer?.category||null,services_interested:offer?.name?[`${offer.category||"Service"} — ${offer.name} — ${offer.price||"Price not provided"}`]:[],source:"contact-form",campaign:offer?.name||null,...attributed,email_consent:true,sms_consent:false});
+    // Somebody selling to us does not get the sales nudges. Anyone who picked a
+    // service is treated as a customer whatever they wrote.
+    const hold = !offer && looksLikeVendorPitch(message) ? "looks like a sales pitch" : undefined;
+    const intake=await intakeLead({first_name:firstName,last_name:lastName,email,business_name:company||null,business_type:offer?.category||null,services_interested:offer?.name?[`${offer.category||"Service"} — ${offer.name} — ${offer.price||"Price not provided"}`]:[],source:"contact-form",campaign:offer?.name||null,...attributed,email_consent:true,sms_consent:false,hold_followups:hold});
     // Keep what they actually wrote on the lead. Before this, the message only
     // reached the notification email and the CRM record had none of it.
     // 'form_submit' is one of the types the lead_events check constraint
