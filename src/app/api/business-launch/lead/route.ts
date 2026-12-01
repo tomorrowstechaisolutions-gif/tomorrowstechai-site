@@ -105,6 +105,7 @@ export async function POST(req: Request) {
     const a = (body.attribution ?? {}) as Record<string, unknown>;
 
     const result = await intakeLead({
+      sends_confirmation: true,
       first_name,
       last_name,
       email,
