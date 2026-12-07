@@ -9,8 +9,9 @@
  */
 import type { SocialBatch } from "@/lib/social/batch";
 import { december2026 } from "./2026-12";
+import { openworks2026 } from "./2026-12-openworks";
 
-const BATCHES: SocialBatch[] = [december2026];
+const BATCHES: SocialBatch[] = [december2026, openworks2026];
 
 export const SOCIAL_BATCHES: Record<string, SocialBatch> = Object.fromEntries(BATCHES.map((b) => [b.slug, b]));
 
