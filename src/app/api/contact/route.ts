@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { intakeLead } from "@/lib/campaign/intake";
 import { looksLikeVendorPitch } from "@/lib/campaign/vendor-pitch";
+import { askToConfirm, BAD_DOMAIN_MESSAGE } from "@/lib/lead-email/confirm";
+import { domainTakesMail } from "@/lib/lead-email/domain";
 import { buildContactLeadFields } from "@/lib/blog/lead-attribution";
 import { notifyOwner } from "@/lib/notifications/owner";
 import { emailCopy } from "@/lib/system-emails/store";
@@ -61,6 +63,9 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+    if (!(await domainTakesMail(email))) {
+      return NextResponse.json({ error: BAD_DOMAIN_MESSAGE }, { status: 400 });
+    }
     // Rejected rather than cut short, so nobody's message is silently trimmed.
     if (message.length > MAX_MESSAGE) {
       return NextResponse.json(
@@ -106,6 +111,8 @@ export async function POST(request: Request) {
     // service is treated as a customer whatever they wrote.
     const hold = !offer && looksLikeVendorPitch(message) ? "looks like a sales pitch" : undefined;
     const intake=await intakeLead({first_name:firstName,last_name:lastName,email,business_name:company||null,business_type:offer?.category||null,services_interested:offer?.name?[`${offer.category||"Service"} — ${offer.name} — ${offer.price||"Price not provided"}`]:[],source:"contact-form",campaign:offer?.name||null,...attributed,email_consent:true,sms_consent:false,hold_followups:hold});
+    // Not to a sales pitch, and never twice to the same person.
+    if (intake.leadId && !intake.duplicate && !hold) await askToConfirm(intake.leadId, email);
     // Keep what they actually wrote on the lead. Before this, the message only
     // reached the notification email and the CRM record had none of it.
     // 'form_submit' is one of the types the lead_events check constraint
