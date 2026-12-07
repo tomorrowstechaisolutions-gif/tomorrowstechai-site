@@ -1,0 +1,5 @@
+{
+  "o1": { "theme": "OpenWorks", "source": "Jake Ottiger's reply email to John's OpenWorks application (60,000+ applications, under review)." },
+  "o2": { "theme": "OpenWorks owner story", "source": "docs/partners/romar-press.md: 15-minute work-order sync, Stripe split at sale. John approved naming ROMAR Press on 2026-12-07." },
+  "o3": { "theme": "OpenWorks lesson", "source": "src/lib/campaign/vendor-pitch.ts: four pitch patterns hold automated follow-ups; the lead and owner email still go through." }
+}
