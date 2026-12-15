@@ -48,6 +48,16 @@ const FIXES = [
   { where: "remote" as const, title: "Software and updates", body: "Windows updates that fail, programs that crash, and setting up the software you need for work or school.", icon: "M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" },
 ];
 
+const PRICES = [
+  { name: "Remote help", price: "$79", unit: "per hour", note: "Billed per 30 minutes, $40 minimum. Most fixes take under an hour.", tag: "Most common" },
+  { name: "Slow computer tune-up", price: "$99", unit: "flat", note: "Remote. Startup clutter, junk, updates and disk cleanup.", tag: "Flat price" },
+  { name: "Virus, pop-up & scam cleanup", price: "$119", unit: "flat", note: "Remote. Remove it, check what was touched, lock it down.", tag: "Flat price" },
+  { name: "On-site visit", price: "$99", unit: "first hour", note: "Then $79 per hour. Temple, Belton, Killeen, Harker Heights, Salado.", tag: "" },
+  { name: "New computer setup", price: "$149", unit: "flat", note: "Set up and everything moved over from your old one.", tag: "Flat price" },
+  { name: "Wi-Fi & home network fix-up", price: "from $149", unit: "", note: "Plus any equipment at cost. You hear the total before we start.", tag: "" },
+  { name: "Small business support", price: "$99", unit: "per hour", note: "Networks, email, backups, new staff computers.", tag: "" },
+];
+
 const WHO = [
   { title: "Homes and families", body: "The computer, the Wi-Fi, the printer, the kids' laptops and the smart TV. One person to call for all of it." },
   { title: "Home offices", body: "When the computer is how you earn a living, it gets fixed today, remotely, without losing a day of work." },
@@ -59,7 +69,7 @@ const faqs = [
   { q: "How does remote support work?", a: "You call or send a message. We send you a link, you click Allow, and we see your screen while you watch. You can end the session at any time. Most problems are fixed in under an hour." },
   { q: "Is remote access safe?", a: "Yes, when you start it. We never call you out of the blue, never ask for your passwords or bank details, and you see everything we do. If anyone else calls offering “support”, hang up and call us." },
   { q: "What if it can't be fixed remotely?", a: "Then we come to you in Temple, Belton, Killeen and nearby, or you can drop it off. You hear the price before anything is done." },
-  { q: "What does it cost?", a: "You hear the price before we start, so there are no surprise bills." },
+  { q: "What does it cost?", a: "Remote help is $79 per hour, billed per 30 minutes. Common jobs have flat prices: tune-up $99, virus and scam cleanup $119, new computer setup $149. On-site visits are $99 for the first hour, then $79 per hour. You hear the price before we start, so there are no surprise bills." },
   { q: "Do you work on Macs?", a: "Windows PCs are our main work. Ask about Macs, phones and tablets: many common problems can be handled too." },
   { q: "Who will help me?", a: "John Hockinson, here in Belton: 18 years in telecom and construction operations, including years keeping cellular sites and their alarms running, and the person who built a full AI security system for his own home." },
 ];
@@ -127,6 +137,21 @@ export default async function ItSupportPage() {
         <h2 className={H2}>What we fix</h2>
         <p className={SUB}>The everyday problems that eat your evening, handled by someone who does this all day.</p>
         <div className="mt-10"><FixGrid items={FIXES} /></div>
+      </section>
+
+      <section id="prices" className="max-w-6xl mx-auto px-6 py-16">
+        <h2 className={H2}>Simple prices</h2>
+        <p className={SUB}>No mystery invoices. You hear the price before anything starts.</p>
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+          {PRICES.map((p) => (
+            <li key={p.name} className={`relative rounded-2xl border p-6 ${p.tag === "Most common" ? "border-[color:var(--color-cyan)] bg-[color:var(--color-cyan)]/[0.07]" : "border-[color:var(--color-border)] bg-[color:var(--color-surface)]"}`}>
+              {p.tag && <span className={`absolute right-4 top-4 rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.tag === "Flat price" ? "bg-[color:var(--color-success)]/15 text-[color:var(--color-success)]" : "bg-[color:var(--color-cyan)]/20 text-[color:var(--color-cyan-soft)]"}`}>{p.tag}</span>}
+              <h3 className="pr-28 text-[17px] font-medium">{p.name}</h3>
+              <div className="mt-4 flex items-baseline gap-2"><span className="text-4xl font-semibold tracking-tight">{p.price}</span>{p.unit && <span className="text-[color:var(--color-text-secondary)]">{p.unit}</span>}</div>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-[color:var(--color-text-secondary)]">{p.note}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="max-w-6xl mx-auto px-6 py-16">
