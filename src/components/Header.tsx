@@ -116,6 +116,12 @@ const PRODUCTS: MegaItem[] = [
     Icon: IconRocket,
   },
   {
+    href: "/it-support",
+    label: "Computer Repair & IT Support",
+    blurb: "Remote help the same day, on-site in Central Texas.",
+    Icon: IconDesktopTower,
+  },
+  {
     href: "/ai-security",
     label: "AI Security Systems",
     blurb: "Local AI cameras and alarms for homes and businesses.",
