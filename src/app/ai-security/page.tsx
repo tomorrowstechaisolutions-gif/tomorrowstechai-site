@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DEFAULT_OG_IMAGE } from "@/lib/default-og-image";
 import { businessProfile } from "@/lib/settings/profile-store";
 import type { ProfileView } from "@/lib/settings/profile";
+import { GridGlow, Hud, NightScene, NoiseVsSignal, RealFrames, SearchDemo, StaysHome, WarnLadder } from "@/components/ai-security/Visuals";
 
 export const metadata = {
   title: { absolute: "AI Security Systems for Homes & Businesses | Temple, Belton, Killeen TX" },
@@ -27,33 +28,6 @@ export const metadata = {
   },
 };
 
-/* The alert feed in the hero: what the owner actually reads on their phone. */
-const feed = [
-  { t: "2:14 AM", tone: "danger", text: "Person at the back gate. Not anyone the system knows. Floodlight on, warning played from the camera." },
-  { t: "2:15 AM", tone: "ok", text: "They left. No alarm needed." },
-  { t: "10:42 AM", tone: "info", text: "Package left at the front door by the FedEx driver." },
-  { t: "6:51 PM", tone: "amber", text: "Garage still open 5 minutes after the last car left." },
-];
-
-const different = [
-  {
-    title: "It understands, not just detects",
-    body: "Ordinary cameras ping you for every shadow, cat and passing car. Ours looks at the picture and tells you what is actually happening, in a plain sentence: who, where, and whether it matters.",
-  },
-  {
-    title: "Your footage stays at your property",
-    body: "The AI runs on a computer at your home or business, not in someone else's cloud. Video, faces and plates never leave the building. No per-camera cloud plan.",
-  },
-  {
-    title: "It warns before it alarms",
-    body: "Someone in the yard at 2 AM gets the floodlight and a calm spoken warning from the camera itself. Still there a minute later? Then the alarm. Most people leave at the first warning.",
-  },
-  {
-    title: "It suggests, you decide",
-    body: "Disarming, unlocking, opening a garage: the system asks and you confirm with a tap. It never makes a high-stakes move on its own.",
-  },
-];
-
 const home = [
   { title: "Camera wall with AI summaries", body: "Every camera live on your phone, TV or wall tablet, with a one-line summary of each event instead of a pile of motion clips." },
   { title: "Night mode that only wakes you for people", body: "Animals, headlights and swaying trees are ignored at night. A real person trying a door gets a quiet voice alert on the bedroom speaker." },
@@ -74,13 +48,6 @@ const business = [
   { title: "Privacy built in", body: "Video stays on site, under your control. It is set up around what you need to protect, not to track your staff." },
 ];
 
-const steps = [
-  { tag: "01", title: "Plan", body: "It starts with the property: the weak spots, the doors people really use, and where cameras, sensors and lights do the most good." },
-  { tag: "02", title: "Build", body: "Cameras and sensors are wired to one AI computer on site, plus the alerts, phone app and screens." },
-  { tag: "03", title: "Learn", body: "For the first weeks it learns the property: the pets, the cars, the schedule. False alerts drop every day." },
-  { tag: "04", title: "Own it", body: "The hardware and the footage belong to the owner. Updates and backups keep it healthy." },
-];
-
 const faqs = [
   { q: "Do I need an internet subscription for the cameras?", a: "No cloud plan is required. The cameras record to a computer at your property and the AI runs there too. Internet is only used to reach your phone when you are away." },
   { q: "What happens if the internet goes down?", a: "Cameras keep recording and the AI keeps watching. Alerts to your phone resume when the connection is back; local speakers and screens keep working." },
@@ -90,13 +57,6 @@ const faqs = [
   { q: "When can I get one?", a: "We are completing our Texas Department of Public Safety licensing before we take on installs. Join the early list and you will be among the first walkthroughs when we open." },
   { q: "Who's behind it?", a: "Tomorrow’s Tech AI in Belton, TX, run by John Hockinson. Every feature on this page runs in his own home first before it goes into anyone else's." },
 ];
-
-const toneColor: Record<string, string> = {
-  danger: "var(--color-danger)",
-  ok: "var(--color-success)",
-  info: "var(--color-cyan-soft)",
-  amber: "var(--color-amber)",
-};
 
 const serviceJsonLd = (profile: ProfileView) => ({
   "@context": "https://schema.org",
@@ -120,6 +80,15 @@ const faqJsonLd = {
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
+const FRAMES = [
+  { src: "/ai-security/real-dog.jpg", tag: "Dog · known pet", caption: "Our German Shepherd on the patio, 1:58 PM. Family pets are known and never set off an alert." },
+  { src: "/ai-security/real-dog-called-cat.jpg", tag: "Quick detector: “cat”", caption: "The camera's quick detector called the same dog a “cat”. That's why a second AI looks at the picture before anyone gets a message." },
+  { src: "/ai-security/real-empty-chair.jpg", tag: "Night vision · 10:55 PM", caption: "At night the quick detector saw a “cat” in an empty chair. Nothing that mattered, so nobody was woken up." },
+];
+
+const H2 = "text-3xl md:text-4xl font-medium tracking-tight";
+const SUB = "text-[color:var(--color-text-secondary)] mt-3 max-w-2xl text-lg leading-relaxed";
+
 export default async function AiSecurityPage() {
   const profile = await businessProfile();
   return (
@@ -127,129 +96,93 @@ export default async function AiSecurityPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(profile)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-6 pt-20 pb-14">
-        <div className="md:grid md:grid-cols-[1fr_400px] md:items-center md:gap-12">
-          <div>
-            <div className="eyebrow mb-6">AI Security · Homes &amp; Businesses · Temple – Belton – Killeen</div>
-            <h1 className="text-4xl md:text-5xl font-medium tracking-tight leading-[1.1]">
-              Cameras that understand what they see, and keep it at home.
+      {/* Hero: the story plays itself */}
+      <section className="relative overflow-hidden">
+        <GridGlow />
+        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16">
+          <div className="max-w-3xl">
+            <div className="eyebrow mb-6">AI Security · Homes &amp; Businesses · Central Texas</div>
+            <h1 className="text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
+              Security that sees, thinks, and warns before anything happens.
             </h1>
             <p className="text-xl text-[color:var(--color-text-secondary)] leading-relaxed mt-6">
-              A security system with its own AI, running on a computer at your property. It tells you what is
-              happening in plain words, warns intruders before the alarm goes off, and ignores the cat. We are
-              getting ready to offer it in Central Texas: join the early list to be first in line.
+              A security system with its own AI, running on a computer at your property. It ignores the cat, warns the
+              stranger, and tells you what happened in one plain sentence. We are getting ready to offer it in Central
+              Texas.
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
               <Link href="/contact" className="inline-block rounded-lg bg-[color:var(--color-cyan)] px-6 py-3 font-medium text-black transition-opacity hover:opacity-90">
                 Join the early list
               </Link>
+              <a href="#how" className="inline-block rounded-lg border border-[color:var(--color-border)] px-6 py-3 font-medium transition-colors hover:border-[color:var(--color-cyan)]">
+                See how it works
+              </a>
             </div>
           </div>
-
-          {/* What the owner reads on their phone */}
-          <div className="relative mx-auto mt-12 w-full max-w-[400px] md:mt-0">
-            <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-[color:var(--color-cyan)]/10 blur-2xl" />
-            <div className="relative rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5 shadow-2xl">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium">Tonight</span>
-                <span className="rounded-full border border-[color:var(--color-success)]/40 px-2.5 py-0.5 text-xs text-[color:var(--color-success)]">Armed · Night</span>
-              </div>
-              <ol className="mt-4 space-y-3">
-                {feed.map((f) => (
-                  <li key={f.t} className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)]/70 p-3" style={{ borderLeft: `3px solid ${toneColor[f.tone]}` }}>
-                    <div className="text-xs text-[color:var(--color-text-muted)]">{f.t}</div>
-                    <p className="mt-1 text-[15px] leading-snug">{f.text}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-4 text-xs text-[color:var(--color-text-muted)]">Example alerts, written by the system itself.</p>
-            </div>
-          </div>
+          <div className="mt-12"><NightScene /></div>
         </div>
       </section>
 
-      {/* How it's different */}
-      <section className="max-w-6xl mx-auto px-6 pb-16">
-        <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-8">Not another app full of motion alerts</h2>
-        <div className="grid md:grid-cols-2 gap-5">
-          {different.map((d) => (
-            <div key={d.title} className="card">
-              <h3 className="text-lg font-medium mb-2">{d.title}</h3>
-              <p className="text-[color:var(--color-text-secondary)] leading-relaxed text-[15px]">{d.body}</p>
-            </div>
-          ))}
+      {/* Noise vs signal */}
+      <section id="how" className="max-w-6xl mx-auto px-6 py-16">
+        <h2 className={H2}>Thirty alerts, or the one that matters</h2>
+        <p className={SUB}>Ordinary cameras ping you for every shadow. Ours looks at the picture, decides whether it matters, and only then speaks up.</p>
+        <div className="mt-10"><NoiseVsSignal /></div>
+      </section>
+
+      {/* Real frames */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <h2 className={H2}>Straight from our own cameras</h2>
+        <p className={SUB}>Real frames from the system running at our house in Belton. Two layers of AI: a quick detector that never blinks, and a second look that decides what is real.</p>
+        <div className="mt-10"><RealFrames frames={FRAMES} /></div>
+      </section>
+
+      {/* Warn before alarm */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <h2 className={H2}>It warns first. The alarm is the last step.</h2>
+        <p className={SUB}>Most people walk away at the first light and the first word. Only someone who stays hears the siren.</p>
+        <div className="mt-12"><WarnLadder /></div>
+      </section>
+
+      {/* Stays at home */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="md:grid md:grid-cols-[1fr_1.4fr] md:items-center md:gap-12">
+          <div>
+            <h2 className={H2}>Your video never leaves the building</h2>
+            <p className={SUB}>The AI runs on a computer at your property. Video, faces and plates stay there. No cloud plan, no per-camera fee, nothing for a hacked cloud account to leak.</p>
+          </div>
+          <div className="mt-10 md:mt-0"><Hud title="Data path · on site only"><StaysHome /></Hud></div>
         </div>
       </section>
 
-      {/* Homes */}
-      <section className="max-w-6xl mx-auto px-6 pb-16">
-        <div className="card card-accent p-8">
-          <h2 className="text-2xl md:text-3xl font-medium tracking-tight">For your home</h2>
-          <p className="text-[color:var(--color-text-secondary)] mt-3 max-w-2xl">
-            Built around how your family actually lives: which door everyone uses, when the kids get home, where packages land.
-          </p>
-          <div className="grid sm:grid-cols-2 gap-x-10 gap-y-6 mt-8">
-            {home.map((h) => (
-              <div key={h.title}>
-                <h3 className="font-medium">{h.title}</h3>
-                <p className="mt-1 text-[15px] leading-relaxed text-[color:var(--color-text-secondary)]">{h.body}</p>
-              </div>
-            ))}
+      {/* Search */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-12">
+          <div className="order-2 md:order-1"><Hud title="Footage search · all cameras"><SearchDemo /></Hud></div>
+          <div className="order-1 md:order-2 mb-10 md:mb-0">
+            <h2 className={H2}>Find any moment by describing it</h2>
+            <p className={SUB}>Type what you remember. The AI has already looked at every clip, so the answer comes back in seconds, from every camera.</p>
           </div>
         </div>
       </section>
 
-      {/* Businesses */}
-      <section className="max-w-6xl mx-auto px-6 pb-16">
-        <h2 className="text-2xl md:text-3xl font-medium tracking-tight">For your business</h2>
-        <p className="text-[color:var(--color-text-secondary)] mt-3 max-w-2xl">
-          Shops, offices, yards and job sites. Fewer break-ins, fewer “what happened last night?” mornings.
-        </p>
-        <div className="grid md:grid-cols-3 gap-5 mt-8">
-          {business.map((b) => (
-            <div key={b.title} className="card">
-              <h3 className="text-lg font-medium mb-2">{b.title}</h3>
-              <p className="text-[color:var(--color-text-secondary)] leading-relaxed text-[15px]">{b.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Process: a real sequence, so numbered */}
-      <section className="max-w-6xl mx-auto px-6 pb-16">
-        <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-8">How it comes together</h2>
-        <ol className="grid md:grid-cols-4 gap-5">
-          {steps.map((s) => (
-            <li key={s.tag} className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5">
-              <div className="text-sm font-medium text-[color:var(--color-cyan-soft)]">{s.tag}</div>
-              <h3 className="mt-2 text-lg font-medium">{s.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--color-text-secondary)]">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Proof */}
-      <section className="max-w-6xl mx-auto px-6 pb-16">
-        <div className="card card-accent p-8 md:flex md:items-start md:gap-10">
-          <h2 className="md:w-1/3 text-2xl font-medium tracking-tight mb-4 md:mb-0">Running in our own house first</h2>
-          <div className="md:w-2/3 text-[color:var(--color-text-secondary)] leading-relaxed text-[15px] space-y-3">
-            <p>
-              Everything on this page runs every day in John Hockinson&apos;s home in Belton: 11 cameras, door and window
-              sensors, wall tablets, the bedroom TV night screen, and a local AI that writes every alert.
-            </p>
-            <p>
-              New features go into our own house before they go into yours, so you get what has already been lived with,
-              not a demo.
-            </p>
+      {/* Homes + businesses */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div className="card card-accent p-8">
+            <h2 className="text-2xl md:text-3xl font-medium tracking-tight">For your home</h2>
+            <ul className="mt-6 space-y-5">{home.map((h) => <li key={h.title}><h3 className="font-medium">{h.title}</h3><p className="mt-1 text-[15px] leading-relaxed text-[color:var(--color-text-secondary)]">{h.body}</p></li>)}</ul>
+          </div>
+          <div className="card p-8">
+            <h2 className="text-2xl md:text-3xl font-medium tracking-tight">For your business</h2>
+            <ul className="mt-6 space-y-5">{business.map((b) => <li key={b.title}><h3 className="font-medium">{b.title}</h3><p className="mt-1 text-[15px] leading-relaxed text-[color:var(--color-text-secondary)]">{b.body}</p></li>)}</ul>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="max-w-4xl mx-auto px-6 pb-16">
-        <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-6">Questions</h2>
+      <section className="max-w-4xl mx-auto px-6 py-16">
+        <h2 className={`${H2} mb-6`}>Questions</h2>
         <div className="space-y-3">
           {faqs.map((f) => (
             <details key={f.q} className="card">
@@ -260,18 +193,20 @@ export default async function AiSecurityPage() {
         </div>
       </section>
 
-      {/* Closing call */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="card card-accent p-8 text-center">
-          <h2 className="text-2xl md:text-3xl font-medium tracking-tight">Be first in line</h2>
-          <p className="text-[color:var(--color-text-secondary)] mt-3 max-w-2xl mx-auto">
-            Join the early list for Temple, Belton, Killeen and nearby. We will reach out as soon as walkthroughs open.
+      {/* Closing */}
+      <section className="relative overflow-hidden">
+        <GridGlow />
+        <div className="relative max-w-4xl mx-auto px-6 pt-10 pb-28 text-center">
+          <h2 className={H2}>Be first in line</h2>
+          <p className="text-[color:var(--color-text-secondary)] mt-4 text-lg max-w-2xl mx-auto">
+            Temple, Belton, Killeen and nearby. Join the early list and we will reach out as soon as walkthroughs open.
           </p>
-          <div className="flex flex-wrap justify-center gap-4 mt-6">
-            <Link href="/contact" className="inline-block rounded-lg bg-[color:var(--color-cyan)] px-6 py-3 font-medium text-black transition-opacity hover:opacity-90">
+          <div className="flex flex-wrap justify-center gap-4 mt-8">
+            <Link href="/contact" className="inline-block rounded-lg bg-[color:var(--color-cyan)] px-7 py-3.5 font-medium text-black transition-opacity hover:opacity-90">
               Join the early list
             </Link>
           </div>
+          <p className="mt-6 text-sm text-[color:var(--color-text-muted)]">Built and running in our own home first. {profile.city}, {profile.region}.</p>
         </div>
       </section>
     </>
