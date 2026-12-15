@@ -84,7 +84,7 @@ const steps = [
 const faqs = [
   { q: "Do I need an internet subscription for the cameras?", a: "No cloud plan is required. The cameras record to a computer at your property and the AI runs there too. Internet is only used to reach your phone when you are away." },
   { q: "What happens if the internet goes down?", a: "Cameras keep recording and the AI keeps watching. Alerts to your phone resume when the connection is back; local speakers and screens keep working." },
-  { q: "Can you use the cameras I already have?", a: "Often, yes. Many brands that support standard video streams work. We check your current setup on the walkthrough and tell you what to keep." },
+  { q: "Will it work with cameras I already have?", a: "Often, yes. Many brands that support standard video streams work, so existing cameras can usually stay." },
   { q: "Is this a monitored alarm with a call center?", a: "No. The system alerts you and your family directly. If you want a professionally monitored alarm too, it can run alongside." },
   { q: "Does it recognize faces and plates?", a: "It can learn your family's faces and vehicles so it stops alerting on them. That data stays on your property, and you decide whether it is used at all." },
   { q: "When can I get one?", a: "We are completing our Texas Department of Public Safety licensing before we take on installs. Join the early list and you will be among the first walkthroughs when we open." },
