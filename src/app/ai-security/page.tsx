@@ -71,7 +71,7 @@ const business = [
   { title: "Deliveries and vehicles", body: "A log of who pulled in, when, and for how long, with the clip one tap away." },
   { title: "Find the moment fast", body: "Search weeks of footage by description when a customer, insurer or officer asks what happened." },
   { title: "Equipment and energy", body: "The same system can watch cooler temperatures, power use per circuit and equipment that runs when it shouldn't." },
-  { title: "Privacy built in", body: "Video stays on site, under your control. We set it up around what you need to protect, not to track your staff." },
+  { title: "Privacy built in", body: "Video stays on site, under your control. It is set up around what you need to protect, not to track your staff." },
 ];
 
 const steps = [
