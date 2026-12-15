@@ -6,7 +6,7 @@ import type { ProfileView } from "@/lib/settings/profile";
 export const metadata = {
   title: { absolute: "AI Security Systems for Homes & Businesses | Temple, Belton, Killeen TX" },
   description:
-    "Local AI security systems for Central Texas homes and businesses: cameras that understand what they see, warnings before the alarm, and footage that never leaves your property.",
+    "How local AI security systems work for Central Texas homes and businesses: cameras that understand what they see, warnings before the alarm, and footage that never leaves your property. Join the early list.",
   keywords: [
     "AI security system Temple TX",
     "AI camera system Belton",
@@ -21,7 +21,7 @@ export const metadata = {
     images: [DEFAULT_OG_IMAGE],
     title: "AI Security Systems — Cameras That Understand What They See",
     description:
-      "Designed and installed in Central Texas. The AI runs on a computer at your property: no cloud, no per-camera subscription.",
+      "The AI runs on a computer at your property: no cloud, no per-camera subscription. Coming to Central Texas; join the early list.",
     url: "https://www.tomorrowstechai.com/ai-security",
     type: "website",
   },
@@ -75,10 +75,10 @@ const business = [
 ];
 
 const steps = [
-  { tag: "01", title: "Walkthrough", body: "We walk the property with you, find the weak spots and the doors people really use, and design the camera, sensor and lighting plan." },
-  { tag: "02", title: "Install", body: "A crew runs the cable and mounts the hardware. We set up the AI computer, the cameras, the alerts and the screens." },
-  { tag: "03", title: "Tune", body: "For the first two weeks we tune it to your property: your pets, your cars, your schedule. Fewer false alerts every day." },
-  { tag: "04", title: "Support", body: "You own the hardware. Optional monthly support keeps it updated, backed up and watched for problems." },
+  { tag: "01", title: "Plan", body: "It starts with the property: the weak spots, the doors people really use, and where cameras, sensors and lights do the most good." },
+  { tag: "02", title: "Build", body: "Cameras and sensors are wired to one AI computer on site, plus the alerts, phone app and screens." },
+  { tag: "03", title: "Learn", body: "For the first weeks it learns the property: the pets, the cars, the schedule. False alerts drop every day." },
+  { tag: "04", title: "Own it", body: "The hardware and the footage belong to the owner. Updates and backups keep it healthy." },
 ];
 
 const faqs = [
@@ -87,6 +87,7 @@ const faqs = [
   { q: "Can you use the cameras I already have?", a: "Often, yes. Many brands that support standard video streams work. We check your current setup on the walkthrough and tell you what to keep." },
   { q: "Is this a monitored alarm with a call center?", a: "No. The system alerts you and your family directly. If you want a professionally monitored alarm too, it can run alongside." },
   { q: "Does it recognize faces and plates?", a: "It can learn your family's faces and vehicles so it stops alerting on them. That data stays on your property, and you decide whether it is used at all." },
+  { q: "When can I get one?", a: "We are completing our Texas Department of Public Safety licensing before we take on installs. Join the early list and you will be among the first walkthroughs when we open." },
   { q: "Who's behind it?", a: "Tomorrow’s Tech AI in Belton, TX, run by John Hockinson. Every feature on this page runs in his own home first before it goes into anyone else's." },
 ];
 
@@ -101,7 +102,7 @@ const serviceJsonLd = (profile: ProfileView) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: "AI Security Systems for Homes and Businesses",
-  serviceType: "Design and setup of local AI camera and security systems",
+  serviceType: "Local AI camera and security systems (early list)",
   provider: {
     "@type": "ProfessionalService",
     name: "Tomorrow’s Tech AI",
@@ -135,17 +136,14 @@ export default async function AiSecurityPage() {
               Cameras that understand what they see, and keep it at home.
             </h1>
             <p className="text-xl text-[color:var(--color-text-secondary)] leading-relaxed mt-6">
-              We design and set up security systems with their own AI, running on a computer at your
-              property. It tells you what is happening in plain words, warns intruders before the alarm
-              goes off, and ignores the cat.
+              A security system with its own AI, running on a computer at your property. It tells you what is
+              happening in plain words, warns intruders before the alarm goes off, and ignores the cat. We are
+              getting ready to offer it in Central Texas: join the early list to be first in line.
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
               <Link href="/contact" className="inline-block rounded-lg bg-[color:var(--color-cyan)] px-6 py-3 font-medium text-black transition-opacity hover:opacity-90">
-                Book a free walkthrough
+                Join the early list
               </Link>
-              <a href={profile.phoneHref} className="inline-block rounded-lg border border-[color:var(--color-border)] px-6 py-3 font-medium transition-colors hover:border-[color:var(--color-cyan)]">
-                Call {profile.phone}
-              </a>
             </div>
           </div>
 
@@ -220,7 +218,7 @@ export default async function AiSecurityPage() {
 
       {/* Process: a real sequence, so numbered */}
       <section className="max-w-6xl mx-auto px-6 pb-16">
-        <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-8">How we set it up</h2>
+        <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-8">How it comes together</h2>
         <ol className="grid md:grid-cols-4 gap-5">
           {steps.map((s) => (
             <li key={s.tag} className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5">
@@ -265,17 +263,14 @@ export default async function AiSecurityPage() {
       {/* Closing call */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="card card-accent p-8 text-center">
-          <h2 className="text-2xl md:text-3xl font-medium tracking-tight">See what your property needs</h2>
+          <h2 className="text-2xl md:text-3xl font-medium tracking-tight">Be first in line</h2>
           <p className="text-[color:var(--color-text-secondary)] mt-3 max-w-2xl mx-auto">
-            A free walkthrough in Temple, Belton, Killeen and nearby. You get a plan and a price, with no obligation.
+            Join the early list for Temple, Belton, Killeen and nearby. We will reach out as soon as walkthroughs open.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mt-6">
             <Link href="/contact" className="inline-block rounded-lg bg-[color:var(--color-cyan)] px-6 py-3 font-medium text-black transition-opacity hover:opacity-90">
-              Book a free walkthrough
+              Join the early list
             </Link>
-            <a href={profile.phoneHref} className="inline-block rounded-lg border border-[color:var(--color-border)] px-6 py-3 font-medium transition-colors hover:border-[color:var(--color-cyan)]">
-              Call {profile.phone}
-            </a>
           </div>
         </div>
       </section>
