@@ -46,6 +46,7 @@ const COLUMNS: { head: string; links: { label: string; href: string; external?: 
     head: "Products",
     links: [
       { label: "Logo Studio", href: "/logo-studio" },
+      { label: "AI Security Systems", href: "/ai-security" },
       { label: "Job Catcher", href: "/job-catcher" },
       { label: "Storyborn", href: "https://storyborn.app", external: true },
       { label: "Held", href: "https://myheldapp.com", external: true },
