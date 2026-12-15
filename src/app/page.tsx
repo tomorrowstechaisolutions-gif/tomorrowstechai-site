@@ -5,6 +5,7 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { IndustryRail } from "@/components/IndustryRail";
 import { CommandCenter } from "@/components/home/CommandCenter";
 import { GoogleReviews } from "@/components/GoogleReviews";
+import { ClientLogos } from "@/components/ClientLogos";
 import {
   IconArrowRight,
   IconBadgeCheck,
@@ -381,6 +382,8 @@ export default async function Home() {
 
       {/* ══ REVIEWS ══ */}
       <section className="max-w-7xl mx-auto px-5 md:px-6 pb-20 lg:pb-24">
+        <ClientLogos />
+        <div className="mt-16" />
         <GoogleReviews />
       </section>
 
