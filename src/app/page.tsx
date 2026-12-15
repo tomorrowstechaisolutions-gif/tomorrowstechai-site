@@ -4,6 +4,7 @@ import { getListedArticles } from "@/lib/blog/repository";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { IndustryRail } from "@/components/IndustryRail";
 import { CommandCenter } from "@/components/home/CommandCenter";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import {
   IconArrowRight,
   IconBadgeCheck,
@@ -376,6 +377,11 @@ export default async function Home() {
             </span>
           </Link>
         </div>
+      </section>
+
+      {/* ══ REVIEWS ══ */}
+      <section className="max-w-7xl mx-auto px-5 md:px-6 pb-20 lg:pb-24">
+        <GoogleReviews />
       </section>
 
       {/* ══ TECHNOLOGY BAND ═══════════════════════════════════════════════ */}

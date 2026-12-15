@@ -3,6 +3,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/default-og-image";
 import { businessProfile } from "@/lib/settings/profile-store";
 import type { ProfileView } from "@/lib/settings/profile";
 import { GridGlow } from "@/components/ai-security/Visuals";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import { FixGrid, RealVsScam, SupportSession, TwoWays } from "@/components/it-support/Visuals";
 
 export const metadata = {
@@ -144,6 +145,10 @@ export default async function ItSupportPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <GoogleReviews title="What people say about working with John" />
       </section>
 
       <section className="max-w-4xl mx-auto px-6 py-16">
