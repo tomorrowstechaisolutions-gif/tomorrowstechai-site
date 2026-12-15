@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "./BrandMark";
 import { SoundToggle } from "./fx/UiSound";
-import {
+import { IconShield,
   IconAiChip,
   IconArrowRight,
   IconArticle,
@@ -114,6 +114,12 @@ const PRODUCTS: MegaItem[] = [
     label: "$399 Business Launch",
     blurb: "Website, lead capture, CRM, booking and payments. Live in 7-14 days.",
     Icon: IconRocket,
+  },
+  {
+    href: "/ai-security",
+    label: "AI Security Systems",
+    blurb: "Local AI cameras and alarms for homes and businesses.",
+    Icon: IconShield,
   },
   {
     href: "/job-catcher",
