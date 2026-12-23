@@ -26,7 +26,7 @@ export default async function TermsPage() {
           Terms of Service.
         </h1>
         <p className="text-xl text-[color:var(--color-text-secondary)] leading-relaxed">
-          Last updated: May 20, 2026. These terms govern your use of this website.
+          Last updated: December 22, 2026. These terms govern your use of this website.
         </p>
       </section>
 
@@ -89,6 +89,26 @@ export default async function TermsPage() {
             client sites, etc.). We don&apos;t control those sites and
             aren&apos;t responsible for their content or practices. Visit them
             at your own discretion.
+          </p>
+
+          <h2 id="youtube">YouTube API Services</h2>
+          <p>
+            Video Intelligence is operated by{" "}
+            <strong>Tomorrows Tech AI LLC</strong>, a Texas limited liability
+            company and a separate company from TomorrowsTek LLC. In this
+            section, &quot;we&quot;, &quot;us&quot; and &quot;our&quot; mean
+            Tomorrows Tech AI LLC. Video Intelligence is an internal tool we
+            use to study YouTube channels we own and run. It is not offered to
+            the public. It uses
+            YouTube API Services, with read-only access, to show a
+            channel&apos;s owner their own channel&apos;s figures. Anyone who
+            connects a YouTube channel to it agrees to be bound by the{" "}
+            <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">
+              YouTube Terms of Service
+            </a>
+            . What we read from YouTube, how we store it, how to remove our
+            access and how to have it deleted are set out in our{" "}
+            <Link href="/privacy#youtube">privacy policy</Link>.
           </p>
 
           <h2>No warranty</h2>

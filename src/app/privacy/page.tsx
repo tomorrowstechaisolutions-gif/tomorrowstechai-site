@@ -26,7 +26,7 @@ export default async function PrivacyPage() {
           Plain-English privacy.
         </h1>
         <p className="text-xl text-[color:var(--color-text-secondary)] leading-relaxed">
-          Last updated: November 9, 2026. We keep this short, specific, and honest.
+          Last updated: December 22, 2026. We keep this short, specific, and honest.
         </p>
       </section>
 
@@ -178,6 +178,104 @@ export default async function PrivacyPage() {
               .
             </li>
           </ul>
+
+          <h2 id="youtube">YouTube data in Video Intelligence</h2>
+          <p>
+            Video Intelligence is operated by{" "}
+            <strong>Tomorrows Tech AI LLC</strong>, a Texas limited liability
+            company and a separate company from TomorrowsTek LLC. In this
+            section, &quot;we&quot;, &quot;us&quot; and &quot;our&quot; mean
+            Tomorrows Tech AI LLC. Video Intelligence is an internal tool we
+            built to study the YouTube channels we own and run ourselves. It
+            is still in development. It is not part of this public website and
+            is not offered to clients or the public. It uses YouTube API
+            Services.
+            Anyone who connects a YouTube channel to it agrees to be bound by
+            the{" "}
+            <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">
+              YouTube Terms of Service
+            </a>
+            , and Google&apos;s handling of that data is described in the{" "}
+            <a href="http://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">
+              Google Privacy Policy
+            </a>
+            .
+          </p>
+          <ul>
+            <li>
+              <strong>What we access.</strong> Read-only access to the channel
+              its owner chooses, through two view-only Google permissions: one
+              to view the YouTube account and one to view its YouTube Analytics
+              reports. We read the channel&apos;s name and ID, its list of
+              videos (title, publish date, length, thumbnail, public view
+              count, privacy status) and each video&apos;s analytics figures:
+              views, engaged views, watch time, average view duration and
+              percentage viewed, likes, comment counts, shares, subscribers
+              gained and lost, traffic sources and audience retention. We
+              cannot upload, edit or delete anything on YouTube. We do not read
+              comment text, viewer identities or revenue, and we never see a
+              Google password.
+            </li>
+            <li>
+              <strong>How we use it.</strong> To show the channel&apos;s owner
+              how their own videos performed. Figures are shown as YouTube
+              reports them, with their source named. We do not sell this data,
+              share it with other companies, use it for advertising, or send it
+              to any AI model provider. We do not combine one owner&apos;s
+              data with another&apos;s.
+            </li>
+            <li>
+              <strong>How we store it.</strong> In our own database, readable
+              only by our server. The access token Google gives us is encrypted
+              before it is stored. While a channel stays connected, stored
+              figures are refreshed from YouTube at least every 30 days.
+            </li>
+            <li>
+              <strong>Disconnecting.</strong> The channel&apos;s owner can
+              disconnect it in Video Intelligence at any time. We revoke our
+              access with Google straight away and delete the stored YouTube
+              data for that channel within 7 days.
+            </li>
+            <li>
+              <strong>Revoking at Google.</strong> Access can also be removed
+              on Google&apos;s{" "}
+              <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">
+                security settings page
+              </a>
+              . When we find access has been removed, we stop collecting and
+              delete the stored YouTube data for that channel within 30 days.
+            </li>
+            <li>
+              <strong>Removed videos.</strong> If a video is deleted or made
+              private on YouTube, we delete what we stored about it within 30
+              days of noticing.
+            </li>
+            <li>
+              <strong>Asking us to delete it.</strong> Email{" "}
+              <strong>{profile.email}</strong> and we delete the stored YouTube
+              data within 7 days. Deleting what we store does not change or
+              delete anything on YouTube itself. To delete something on
+              YouTube, use YouTube.
+            </li>
+          </ul>
+          <p>
+            <strong>What we do not do today, and have asked YouTube about.</strong>{" "}
+            We do not currently calculate our own scores, ratios, baselines or
+            forecasts from YouTube data, and we store none. We are applying to
+            YouTube for permission to do so for a channel&apos;s own owner, and
+            to keep a channel&apos;s statistics for longer while it stays
+            connected. None of that is switched on. If YouTube grants it, we
+            will update this section before using it, and anything we calculate
+            will be labelled as our own figure, not YouTube&apos;s.
+          </p>
+          <p>
+            Checking a video file before it is posted is a separate feature.
+            The original video file is processed on the owner&apos;s own
+            computer and is not uploaded. Selected still frames, the transcript
+            and measurements of the file may be sent to Anthropic, our AI
+            provider, for a creative assessment. No YouTube API data is
+            included in what is sent.
+          </p>
 
           <h2>How long we keep your data</h2>
           <p>
