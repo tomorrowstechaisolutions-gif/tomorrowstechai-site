@@ -4,9 +4,11 @@ import { CATEGORIES, categoryPath } from "@/lib/blog/taxonomy";
 import { COURSES, allLessons, canRead } from "@/lib/academy/catalog";
 import { VOLUMES } from "@/lib/academy/library";
 
-// Refreshed every 5 minutes, and immediately when an article is published
-// from the Admin Center (which revalidates these paths).
-export const revalidate = 300;
+// Rendered on request. A prerendered sitemap.xml ships to Vercel as a fixed
+// file (Next decides that by file name), so `revalidate` and revalidatePath()
+// never refresh it and new articles stay out until the next deploy. The article
+// list itself is still cached, and refreshed as soon as an article is published.
+export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://www.tomorrowstechai.com";
 
