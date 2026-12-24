@@ -26,7 +26,7 @@ export default async function PrivacyPage() {
           Plain-English privacy.
         </h1>
         <p className="text-xl text-[color:var(--color-text-secondary)] leading-relaxed">
-          Last updated: December 22, 2026. We keep this short, specific, and honest.
+          Last updated: December 24, 2026. We keep this short, specific, and honest.
         </p>
       </section>
 
@@ -276,6 +276,80 @@ export default async function PrivacyPage() {
             provider, for a creative assessment. No YouTube API data is
             included in what is sent.
           </p>
+
+          <h2 id="meta">Facebook and Instagram data in Video Intelligence</h2>
+          <p>
+            Video Intelligence is operated by{" "}
+            <strong>Tomorrows Tech AI LLC</strong>, a Texas limited liability
+            company and a separate company from TomorrowsTek LLC. In this
+            section, &quot;we&quot;, &quot;us&quot; and &quot;our&quot; mean
+            Tomorrows Tech AI LLC. Video Intelligence is an internal tool we
+            built to study the Facebook Pages and Instagram professional
+            accounts we own and run ourselves. It is not part of this public
+            website and is not offered to clients or the public. It uses the
+            Meta Graph API.
+          </p>
+          <ul>
+            <li>
+              <strong>What we access.</strong> Read-only access to the Pages
+              and Instagram professional accounts their owner chooses. We read
+              each account&apos;s name and ID, its list of Reels and videos
+              (caption, publish date, length, thumbnail and link) and each
+              one&apos;s performance figures as Meta reports them: views and
+              plays, unique viewers and reach, watch time, 3-second and
+              15-second views, audience retention, skip rate, reactions and
+              likes, comment counts, shares, saves and reposts. For the account
+              as a whole we read follower counts and changes, daily viewing and
+              engagement totals, and Page-level earnings where Meta provides
+              them. We do not read comment text, messages or the identities of
+              viewers, and we never see a Facebook or Instagram password. Video
+              Intelligence does not post, edit or delete anything on Facebook
+              or Instagram.
+            </li>
+            <li>
+              <strong>How we use it.</strong> To show the accounts&apos; owner
+              how their own videos performed over time. Figures are shown as
+              Meta reports them, under Meta&apos;s own names, with their source
+              named. We do not sell this data, share it with other companies,
+              use it for advertising, or send it to any AI model provider.
+              Facebook and Instagram figures are kept separate from each other
+              and from YouTube data.
+            </li>
+            <li>
+              <strong>How we store it.</strong> In our own database, on a
+              computer we control, readable only by our own software. The
+              access credential Meta gives us is encrypted before it is stored.
+              Figures are collected once a day while an account stays
+              connected.
+            </li>
+            <li>
+              <strong>How long we keep it.</strong> For as long as the account
+              stays connected and the history is useful for understanding its
+              performance. We delete it when it is no longer needed, when the
+              account is removed, or when Meta or the account&apos;s owner
+              asks.
+            </li>
+            <li>
+              <strong>Removing an account.</strong> The accounts&apos; owner
+              can remove an account from Video Intelligence at any time.
+              Removing it deletes the stored credential and every figure
+              collected for that account straight away.
+            </li>
+            <li>
+              <strong>Revoking at Meta.</strong> Access can also be removed in
+              Facebook&apos;s settings, under Business Integrations. Once our
+              software sees that access has ended, collection for those
+              accounts stops, and the stored credential and every figure
+              collected for them are deleted automatically 7 days later, unless
+              access is restored first.
+            </li>
+            <li>
+              <strong>Asking us to delete.</strong> Email the address in the
+              Contact section below and we will delete the stored Facebook and
+              Instagram data for the accounts named, and confirm when it is
+              done.
+            </li>
+          </ul>
 
           <h2>How long we keep your data</h2>
           <p>
