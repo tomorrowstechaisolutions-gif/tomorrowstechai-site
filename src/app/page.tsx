@@ -4,6 +4,7 @@ import { getListedArticles } from "@/lib/blog/repository";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { IndustryRail } from "@/components/IndustryRail";
 import { CommandCenter } from "@/components/home/CommandCenter";
+import { LeadVideo } from "@/components/home/LeadVideo";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { ClientLogos } from "@/components/ClientLogos";
 import {
@@ -167,7 +168,7 @@ export default async function Home() {
                   Build my business
                   <IconArrowRight size={16} />
                 </Link>
-                <Link href="/services" className="btn-secondary uppercase tracking-[0.08em] px-6 py-3.5" data-magnetic>
+                <Link href="#lead-video" className="btn-secondary uppercase tracking-[0.08em] px-6 py-3.5" data-magnetic>
                   <IconPlay size={17} />
                   See how it works
                 </Link>
@@ -222,6 +223,17 @@ export default async function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ══ LEAD VIDEO ════════════════════════════════════════════════════ */}
+      <section
+        id="lead-video"
+        aria-label="Watch what we build"
+        className="scroll-mt-24 border-b border-[color:var(--color-border)]"
+      >
+        <div className="max-w-6xl mx-auto px-5 md:px-6 py-14 lg:py-20">
+          <LeadVideo />
         </div>
       </section>
 
