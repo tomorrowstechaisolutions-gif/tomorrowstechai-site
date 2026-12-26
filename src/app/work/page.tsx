@@ -179,6 +179,81 @@ export default function WorkPage() {
         </div>
       </section>
 
+      {/* ══ Website film ════════════════════════════════════════════════ */}
+      <section className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="eyebrow-muted mb-3">Watch a website we built</div>
+        <h2 className="text-3xl md:text-4xl font-medium tracking-tight max-w-3xl mb-9">
+          A real Porsche that comes apart in your browser.
+        </h2>
+
+        <article className="work-hero-feature">
+          <div className="work-hero-feature-media work-hero-feature-media--film">
+            <LazyYouTube
+              id="SEn137_RsIQ"
+              title="We built this website: the TomorrowsTek Porsche Macan page"
+              poster="/work/macan-film.webp"
+            />
+          </div>
+          <div className="work-hero-feature-body">
+            <div>
+              <div className="eyebrow mb-4">● Studio brand · Interactive 3D website</div>
+              <h3 className="text-3xl md:text-4xl font-medium tracking-tight">
+                The TomorrowsTek Macan page
+              </h3>
+              <p className="text-lg text-[color:var(--color-text-secondary)] leading-relaxed mt-5">
+                It opens on a real Macan. Seconds later the car breaks apart
+                into a 3D model, and scrolling takes you inside the transfer
+                case, the gearbox and the engine.
+              </p>
+              <p className="text-[color:var(--color-text-secondary)] leading-relaxed mt-4">
+                We made it for our own Porsche channel. It is the same design
+                and build work we do for customers.
+              </p>
+              <a
+                href="https://www.tomorrowstek.com/archive/macan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-7 text-sm font-mono uppercase tracking-widest text-[color:var(--color-cyan)] hover:underline"
+              >
+                Try the Macan page →
+              </a>
+              <p className="work-product-note">
+                Opening photo:{" "}
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:2015-03-03_Geneva_Motor_Show_3284.JPG"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  Norbert Aepli, Switzerland
+                </a>
+                ,{" "}
+                <a
+                  href="https://creativecommons.org/licenses/by/4.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  CC BY 4.0
+                </a>
+                , cut out and recolored. Not affiliated with or endorsed by Porsche.
+              </p>
+            </div>
+            <div>
+              <div className="eyebrow-muted mb-4">What the page does</div>
+              <div className="work-stack-points work-stack-points-single">
+                <span>Real photo to 3D model</span>
+                <span>Parts that pull apart, each one named</span>
+                <span>Sliders that show how it works</span>
+                <span>Scroll-driven camera</span>
+                <span>Sources listed on the page</span>
+                <span>Runs in the browser, nothing to install</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
       {/* ══ Featured product ════════════════════════════════════════════ */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="eyebrow-muted mb-3">Newest software product</div>

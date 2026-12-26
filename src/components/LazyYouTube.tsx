@@ -6,6 +6,8 @@ type Props = {
   id: string;
   title: string;
   className?: string;
+  /** Own cover image, for large placements where YouTube's 480px thumbnail looks soft. */
+  poster?: string;
 };
 
 /**
@@ -17,7 +19,7 @@ type Props = {
  * YouTube's player JS is heavy — we shouldn't load it for visitors
  * who never click play.
  */
-export function LazyYouTube({ id, title, className = "" }: Props) {
+export function LazyYouTube({ id, title, className = "", poster }: Props) {
   const [loaded, setLoaded] = useState(false);
 
   if (loaded) {
@@ -35,7 +37,7 @@ export function LazyYouTube({ id, title, className = "" }: Props) {
 
   // YouTube provides several thumbnail sizes: maxresdefault is highest quality
   // (1280x720), hqdefault is the safer fallback (480x360) that always exists.
-  const thumbUrl = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  const thumbUrl = poster ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
   return (
     <button

@@ -1402,6 +1402,12 @@ body {
   background: #03070d;
 }
 
+.work-hero-feature-media--film {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
 .work-hero-feature-body {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
@@ -1651,7 +1657,8 @@ body {
     min-height: 210px;
   }
 
-  .work-hero-feature-media--splicepoint {
+  .work-hero-feature-media--splicepoint,
+  .work-hero-feature-media--film {
     min-height: 0;
   }
 
